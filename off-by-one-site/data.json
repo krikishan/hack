@@ -1,0 +1,31 @@
+{
+  "bug_description": "Off-by-one error: the loop skips the last element.",
+  "optimal_method": "Iterate directly over items or use correct bounds for indices.",
+  "fixed_code": "items = [1,2,3]\nfor i in range(len(items)):\n    print(items[i])",
+  "follow_up_QA": [
+    { "question": "What is an off-by-one error?", "answer": "It happens when a loop runs one time too few or too many due to incorrect bounds." }
+  ],
+  "extra_resources": [
+    "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
+  ],
+  "detected_errors": [
+    {
+      "type": "logic",
+      "message": "Loop bound uses len(items)-1 causing the last element to be skipped.",
+      "line": 2,
+      "snippet": "for i in range(len(items)-1):",
+      "how_to_detect": "Compare expected iterations vs. actual; print indices to verify.",
+      "severity": "medium"
+    }
+  ],
+  "fix_steps": [
+    {
+      "step": 1,
+      "title": "Correct loop bound",
+      "action": "Change range(len(items)-1) to range(len(items)).",
+      "before": "for i in range(len(items)-1):",
+      "after": "for i in range(len(items)):",
+      "why": "You want to include the last index; range(n) yields 0..n-1."
+    }
+  ]
+}

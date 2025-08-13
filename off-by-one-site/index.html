@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guide to identify and fix an off-by-one loop error">
+  <title>Off-by-one Fix Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Off-by-one Fix Guide</h1>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-secondary" aria-label="Toggle theme">🌙</button>
+        <a class="btn" href="data.json" download>Download data.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="bug" class="section">
+      <h2>Bug description</h2>
+      <p id="bugDescription"></p>
+    </section>
+
+    <section id="optimal" class="section">
+      <h2>Optimal method</h2>
+      <p id="optimalMethod"></p>
+    </section>
+
+    <section id="fixed" class="section">
+      <h2>Fixed code</h2>
+      <div class="code-card">
+        <div class="code-card__header">
+          <span class="code-label">Python</span>
+          <button class="btn btn-small copy-btn" aria-label="Copy code">Copy</button>
+        </div>
+        <pre class="code-block"><code id="fixedCode"></code></pre>
+      </div>
+    </section>
+
+    <section id="detected" class="section">
+      <h2>Detected errors</h2>
+      <div id="errorsList" class="grid"></div>
+    </section>
+
+    <section id="steps" class="section">
+      <h2>Fix steps</h2>
+      <ol id="stepsList" class="steps"></ol>
+    </section>
+
+    <section id="qa" class="section">
+      <h2>Q&A</h2>
+      <dl id="qaList" class="qa-list"></dl>
+    </section>
+
+    <section id="resources" class="section">
+      <h2>Resources</h2>
+      <ul id="resourcesList"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built from structured data. Customize by editing <code>data.json</code>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
