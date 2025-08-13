@@ -1,0 +1,147 @@
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --card: #f9fafb;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b1220;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --card: #0f172a;
+  --border: #1f2937;
+  --primary: #60a5fa;
+  --code-bg: #0b1220;
+  --code-text: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: auto;
+}
+.skip-link:focus { left: 8px; top: 8px; background: var(--primary); color: #fff; padding: 8px 12px; border-radius: 6px; }
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky; top: 0; z-index: 5;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-title { margin: 0; font-size: 20px; }
+.header-actions { display: inline-flex; gap: 8px; align-items: center; }
+
+.section { margin-block: 24px; }
+.section h2 { margin: 0 0 8px 0; font-size: 18px; }
+.section p { margin: 0; color: var(--text); }
+
+.btn {
+  appearance: none;
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(0.95); }
+.btn:active { transform: translateY(1px); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-small { padding: 6px 10px; font-size: 12px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 800px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+.badge--low { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+.badge--medium { background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning); }
+.badge--high { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+
+.code-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.code-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.code-label { color: var(--muted); font-size: 12px; }
+
+.code-block {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  overflow-x: auto;
+}
+
+.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; white-space: pre; }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.step-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.step-card__title { margin: 0 0 10px 0; font-weight: 800; }
+.step-card__why { margin: 8px 0 12px 0; color: var(--muted); }
+
+.duo {
+  display: grid; gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 800px) { .duo { grid-template-columns: 1fr 1fr; } }
+
+.kv { display: grid; grid-template-columns: 120px 1fr; gap: 8px; align-items: baseline; }
+.kv strong { color: var(--muted); font-weight: 600; }
+
+.site-footer { border-top: 1px solid var(--border); }
+.site-footer p { margin: 0; color: var(--muted); }
+
+.qa-list { display: grid; gap: 12px; }
+.qa-list dt { font-weight: 800; }
+.qa-list dd { margin: 0; color: var(--muted); }
